@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rota Türkiye ile Türkiye'nin doğal, tarihî ve kültürel güzelliklerini keşfet.">
+  <title>Rota Türkiye | Keşfetmeye Başla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#anasayfa" aria-label="Rota Türkiye ana sayfa">
+      <span class="brand-mark">R</span>
+      <span>rota<span class="brand-accent">türkiye</span><small>KEŞFET · DENEYİMLE · PAYLAŞ</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#anasayfa">Ana Sayfa</a>
+      <a href="#kesfet">Keşfet</a>
+      <a href="#bolgeler">Bölgeler</a>
+      <a href="#yorumlar">Yorumlar</a>
+    </nav>
+    <a class="header-cta" href="#kesfet">Rotanı Bul <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="anasayfa">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow light">BİR ÜLKE, BİNLERCE HİKÂYE</p>
+        <h1>Her yolun<br><em>bir hikâyesi</em> var.</h1>
+        <p class="hero-copy">Türkiye'nin saklı cennetlerini, köklü tarihini ve eşsiz manzaralarını keşfet. Bir sonraki rotan burada başlıyor.</p>
+        <a class="button button-light" href="#kesfet">Keşfetmeye Başla <span>↗</span></a>
+      </div>
+      <div class="hero-note"><span class="note-line"></span> 7 BÖLGE · SINIRSIZ KEŞİF</div>
+      <div class="hero-index">01 <span>/</span> 07</div>
+    </section>
+
+    <section class="intro section-wrap">
+      <div>
+        <p class="eyebrow">ROTA TÜRKİYE'YE HOŞ GELDİN</p>
+        <h2>Yakınında ya da<br><em>çok uzağında…</em></h2>
+      </div>
+      <p class="intro-text">Bazen bir taş sokakta tarihe dokunur, bazen bir yaylada bulutların üzerine çıkarsın. Türkiye'yi bölge bölge keşfet; sana ilham veren yeri bul.</p>
+    </section>
+
+    <section class="discover section-wrap" id="kesfet">
+      <div class="section-heading">
+        <div><p class="eyebrow">İLHAM VEREN DURAKLAR</p><h2>Keşfedilecek <em>yerler</em></h2></div>
+        <span class="result-count" id="resultCount">81 İL · TÜM DESTİNASYONLAR</span>
+      </div>
+
+      <div class="filter-panel">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Şehir veya turistik yer ara..." aria-label="Şehir veya turistik yer ara"></label>
+        <select id="regionFilter" aria-label="Bölgeye göre filtrele">
+          <option value="">Tüm bölgeler</option>
+          <option>Marmara</option><option>Ege</option><option>Akdeniz</option>
+          <option>İç Anadolu</option><option>Karadeniz</option><option>Doğu Anadolu</option><option>Güneydoğu Anadolu</option>
+        </select>
+        <select id="cityFilter" aria-label="Şehre göre filtrele">
+          <option value="">Tüm şehirler</option>
+        </select>
+        <select id="typeFilter" aria-label="Gezi türüne göre filtrele">
+          <option value="">Tüm gezi türleri</option>
+          <option value="Doğal Güzellik">Doğal güzellik</option>
+          <option value="Tarihî ve Kültürel">Tarihî ve kültürel</option>
+          <option value="Antik Kent">Antik kent</option>
+          <option value="Müze">Müze</option>
+        </select>
+        <button class="reset-button" id="resetFilters" type="button">Temizle ↺</button>
+      </div>
+
+      <div class="destination-grid" id="destinationGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>Aramana uygun bir yer bulunamadı. Filtreleri değiştirmeyi deneyebilirsin.</p>
+    </section>
+
+    <section class="regions-section" id="bolgeler">
+      <div class="section-wrap">
+        <div class="section-heading light-heading">
+          <div><p class="eyebrow light">YEDİ BÖLGE, TEK ÜLKE</p><h2>Türkiye'yi <em>adım adım</em><br>keşfet.</h2></div>
+          <p class="regions-intro">Her bölgenin kendine özgü doğası, mutfağı, mimarisi ve anlatacak bir hikâyesi var.</p>
+        </div>
+        <div class="region-list">
+          <button class="region-chip" data-region="Marmara">01 <span>Marmara</span> <b>↗</b></button>
+          <button class="region-chip" data-region="Ege">02 <span>Ege</span> <b>↗</b></button>
+          <button class="region-chip" data-region="Akdeniz">03 <span>Akdeniz</span> <b>↗</b></button>
+          <button class="region-chip" data-region="İç Anadolu">04 <span>İç Anadolu</span> <b>↗</b></button>
+          <button class="region-chip" data-region="Karadeniz">05 <span>Karadeniz</span> <b>↗</b></button>
+          <button class="region-chip" data-region="Doğu Anadolu">06 <span>Doğu Anadolu</span> <b>↗</b></button>
+          <button class="region-chip" data-region="Güneydoğu Anadolu">07 <span>Güneydoğu Anadolu</span> <b>↗</b></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="comments-section section-wrap" id="yorumlar">
+      <div class="comments-intro">
+        <p class="eyebrow">GEZGİNLERİN NOTLARI</p>
+        <h2>Senin rotan,<br><em>senin hikâyen.</em></h2>
+        <p>Keşfettiğin yerlerle ilgili deneyimini paylaş. Yorumun diğer gezginlere ilham versin.</p>
+        <div class="comment-decoration">“Yol, insana kendini ve dünyayı yeniden tanıtır.”</div>
+      </div>
+      <div class="comment-card">
+        <h3>Bir not bırak</h3>
+        <p class="form-subtitle">Lütfen gerçek kişisel bilgi yerine bir rumuz kullan.</p>
+        <form id="commentForm">
+          <label for="nickname">Rumuzun</label>
+          <input id="nickname" name="nickname" maxlength="24" placeholder="Örn. Gezgin_01" required>
+          <label for="placeName">Gezdiğin yer</label>
+          <select id="placeName" name="placeName" required><option value="">Bir yer seç</option></select>
+          <label for="commentText">Yorumun</label>
+          <textarea id="commentText" name="commentText" rows="4" maxlength="500" placeholder="Deneyimini kısaca anlat..." required></textarea>
+          <button class="button button-dark submit-button" type="submit" id="submitComment">Yorumu Paylaş <span>↗</span></button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </div>
+      <div class="recent-comments">
+        <div class="recent-heading"><h3>Gezgin notları</h3><span id="commentStatus">Yorumlar yükleniyor…</span></div>
+        <div id="commentsList" class="comments-list"><p class="muted">Yorumlar burada görüntülenecek.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#anasayfa"><span class="brand-mark">R</span><span>rota<span class="brand-accent">türkiye</span><small>KEŞFİNİN ROTASI</small></span></a>
+    <p>Türkiye'nin güzelliklerini keşfetmek için yola çık.</p>
+    <span class="copyright">© 2026 Rota Türkiye · Öğrenci projesidir.</span>
+  </footer>
+
+  <dialog id="destinationDialog" class="destination-dialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Pencereyi kapat">×</button>
+    <img id="dialogImage" src="" alt="">
+    <div class="dialog-body"><p class="eyebrow" id="dialogMeta"></p><h2 id="dialogTitle"></h2><p id="dialogDescription"></p><p class="dialog-tip" id="dialogTip"></p><a id="dialogSource" href="https://www.kulturportali.gov.tr/" target="_blank" rel="noopener" hidden>Bilgi kaynağı: Türkiye Kültür Portalı ↗</a></div>
+  </dialog>
+</body>
+</html>
