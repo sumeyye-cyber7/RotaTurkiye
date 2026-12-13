@@ -20,11 +20,8 @@ Türkiye'nin 81 ilinden seçilmiş turistik yerleri keşfetmek için hazırlanm�
 ## Güvenlik
 Yalnızca Publishable Key kullanılır. Secret/service_role anahtarını tarayıcı koduna veya GitHub'a koyma. RLS açık tutulmalıdır.
 
-## Canlı site
-[GitHub Pages bağlantısı yayınlandıktan sonra buraya eklenecek.]
-
 ## Yapay zekâ kullanım beyanı
-Projenin planlama, kod taslağı ve hata ayıklama aşamalarında ChatGPT'den destek alınmıştır. Kodlar proje sahibi tarafından kontrol edilip test edilerek düzenlenecektir.
+Projenin planlama, kod taslağı ve hata ayıklama aşamalarında ChatGPT'den destek alınmıştır. Kodlar proje sahibi tarafından kontrol edilip test edilerek düzenlenmiştir.
 
 ## Ekran görüntüleri
 `screenshots/` klasörüne masaüstü görünümü, 390 px telefon görünümü ve Supabase kayıt ekranı eklenecektir.
